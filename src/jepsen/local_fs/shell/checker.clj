@@ -419,7 +419,7 @@
     (persistent!
       (reduce (fn [paths [path cache-entry]]
                 (if (tombstone? cache-entry)
-                  (dissoc! paths path)
+                  (disj! paths path)
                   (conj! paths path)))
               (transient disk-paths)
               (-> fs :cache :entries (children path))))))
